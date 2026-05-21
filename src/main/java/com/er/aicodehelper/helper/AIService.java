@@ -2,6 +2,7 @@ package com.er.aicodehelper.helper;
 
 
 import dev.langchain4j.data.message.AiMessage;
+import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.response.ChatResponse;
@@ -21,9 +22,14 @@ public class AIService {
     @Autowired
     private ChatModel qwenChatModel;
 
+    private final static String systemMsg= """
+            你是一个ai编程导航助手，请帮助用于仅回答关于编程方面的知识。
+            """;
+
     public String chat(String question) {
         UserMessage userMessage=UserMessage.from(question);
-        ChatResponse chatResponse=qwenChatModel.chat(userMessage);
+        SystemMessage systemMessage=SystemMessage.from(systemMsg);
+        ChatResponse chatResponse=qwenChatModel.chat(systemMessage,userMessage);
         AiMessage aiMessage=chatResponse.aiMessage();
         log.info("\n问：{}\n千问答：{}",question,aiMessage.toString());
         return aiMessage.text();
