@@ -8,5 +8,5 @@ langchain4j:
   community:
     dashscope:
       chat-model:
-        model-name: qwen-plus #qwen-turbo、qwen-plus、qwen-max、qwen-vl-max（视觉）、qwen-audio-turbo（音频）等
+        model-name: qwen-plus #qwen3-omni-flash #qwen-plus #qwen-turbo、qwen-plus、qwen-max、qwen-vl-max（视觉）、qwen-audio-turbo（音频）等
         api-key: sk-a67de6f30c224dcca1ee67867211ca39

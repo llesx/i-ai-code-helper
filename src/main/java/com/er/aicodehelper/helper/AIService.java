@@ -28,4 +28,16 @@ public class AIService {
         log.info("\n问：{}\n千问答：{}",question,aiMessage.toString());
         return aiMessage.text();
     }
+
+    /**
+     * 多模态：读取图片
+     * @param userMessage
+     * @return
+     */
+    public String chatWithImage(UserMessage userMessage) {
+        ChatResponse chatResponse=qwenChatModel.chat(userMessage);
+        AiMessage aiMessage=chatResponse.aiMessage();
+        log.info("\n问：{}\n千问答：{}",userMessage.contents().get(0).toString(),aiMessage.toString());
+        return aiMessage.text();
+    }
 }

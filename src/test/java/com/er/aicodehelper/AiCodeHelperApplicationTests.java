@@ -1,6 +1,9 @@
 package com.er.aicodehelper;
 
 import com.er.aicodehelper.helper.AIService;
+import dev.langchain4j.data.message.ImageContent;
+import dev.langchain4j.data.message.TextContent;
+import dev.langchain4j.data.message.UserMessage;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,6 +16,17 @@ class AiCodeHelperApplicationTests {
     @Test
     void chatTest() {
         aiService.chat("你好，javaer学习ai开发，有什么课程推荐？");
+    }
+
+    /**
+     * 多模态：读取图片
+     */
+    @Test
+    public void chatWithImage() {
+        UserMessage userMessage= UserMessage.from(
+                TextContent.from("帮我分析这个图片"),
+                ImageContent.from("https://i-operation.csdnimg.cn/ad/ad_pic/6d5ea1999acb4820b270a5966898b87f.jpeg"));
+        aiService.chatWithImage(userMessage);
     }
 
 }
