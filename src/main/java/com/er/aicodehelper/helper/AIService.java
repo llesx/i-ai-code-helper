@@ -24,7 +24,7 @@ public class AIService {
 
     private final static String systemMsg= """
             你是一个ai编程导航助手，请帮助用于仅回答关于编程方面的知识。
-            """;
+            """ ;
 
     public String chat(String question) {
         UserMessage userMessage=UserMessage.from(question);
