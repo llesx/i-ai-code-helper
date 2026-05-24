@@ -1,6 +1,6 @@
 package com.er.aicodehelper;
 
-import com.er.aicodehelper.helper.AIService;
+import com.er.aicodehelper.helper.IAICodeHelper;
 import dev.langchain4j.data.message.ImageContent;
 import dev.langchain4j.data.message.TextContent;
 import dev.langchain4j.data.message.UserMessage;
@@ -11,7 +11,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 @SpringBootTest
 class AiCodeHelperApplicationTests {
     @Autowired
-    private AIService aiService;
+    private IAICodeHelper aiService;
 
     @Test
     void chatTest() {
