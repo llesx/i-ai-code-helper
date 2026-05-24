@@ -29,4 +29,10 @@ class AiCodeHelperApplicationTests {
         aiService.chatWithImage(userMessage);
     }
 
+    @Test
+    void chatTestSystemMsg() {
+        //设置了系统消息之后，ai只能回答该系统消息领域内的知识
+        aiService.chat("计算地月距离");
+    }
+
 }
