@@ -15,6 +15,9 @@ class IAiCodeHelperServiceTest {
     void chat() {
         String result=iAiCodeHelperService.chat("今天是疯狂星期四");
         System.out.println(result);
+
+        String result2=iAiCodeHelperService.chat("我刚刚说今天是周几？");
+        System.out.println(result2);
     }
 
 }
