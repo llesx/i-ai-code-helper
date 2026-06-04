@@ -1,8 +1,11 @@
-package com.er.aicodehelper.helper;
+package com.er.aicodehelper.ai;
 
+import com.er.aicodehelper.ai.tools.LearnTool;
+import dev.langchain4j.mcp.McpToolProvider;
 import dev.langchain4j.memory.ChatMemory;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.service.AiServices;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -19,6 +22,10 @@ import org.springframework.context.annotation.Configuration;
 public class IAiCodeHelperServiceFactory {
     @Autowired
     private ChatModel qwenChatModel;
+    @Autowired
+    private ContentRetriever contentRetriever;
+    @Autowired
+    private McpToolProvider mcpToolProvider;
 
     /**
      * 普通的IAiCodeHelperService，不增加内存会话记忆
@@ -35,10 +42,14 @@ public class IAiCodeHelperServiceFactory {
      */
     @Bean
     public IAiCodeHelperService getIAiCodeHelperServiceWithMemory(){
-        //增加内存会话记忆
-        ChatMemory chatMemory= MessageWindowChatMemory.withMaxMessages(5);
+        //增加内存会话记忆（最多保留3条消息）
+        ChatMemory chatMemory= MessageWindowChatMemory.withMaxMessages(4);
         return AiServices.builder(IAiCodeHelperService.class)
                 .chatModel(qwenChatModel)
-                .chatMemory(chatMemory).build();
+                .chatMemory(chatMemory)
+                .contentRetriever(contentRetriever) //自定义RAG检索器:检索目录/resources/docs下的所有md文件
+                .tools(new LearnTool()) //自定义爬虫工具:搜索编程导航上的编程课程
+                .toolProvider(mcpToolProvider)
+                .build();
     }
 }

@@ -1,6 +1,6 @@
 package com.er.aicodehelper;
 
-import com.er.aicodehelper.helper.IAICodeHelper;
+import com.er.aicodehelper.ai.IAICodeHelper;
 import dev.langchain4j.data.message.ImageContent;
 import dev.langchain4j.data.message.TextContent;
 import dev.langchain4j.data.message.UserMessage;
@@ -23,7 +23,7 @@ class AiCodeHelperApplicationTests {
      */
     @Test
     public void chatWithImage() {
-        UserMessage userMessage= UserMessage.from(
+        UserMessage userMessage = UserMessage.from(
                 TextContent.from("帮我分析这个图片"),
                 ImageContent.from("https://i-operation.csdnimg.cn/ad/ad_pic/6d5ea1999acb4820b270a5966898b87f.jpeg"));
         aiService.chatWithImage(userMessage);

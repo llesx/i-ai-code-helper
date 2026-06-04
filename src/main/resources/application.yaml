@@ -3,4 +3,3 @@ spring:
     name: ai-code-helper
   profiles:
     active: local
-

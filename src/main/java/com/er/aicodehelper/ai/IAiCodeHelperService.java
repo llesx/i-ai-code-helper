@@ -1,6 +1,8 @@
-package com.er.aicodehelper.helper;
+package com.er.aicodehelper.ai;
 
 import dev.langchain4j.service.SystemMessage;
+
+import java.util.List;
 
 /**
  * @author liaozhifei@xinbaokeji.cn
@@ -12,5 +14,10 @@ public interface IAiCodeHelperService {
 
     @SystemMessage(fromResource = "system-promt.txt")
     String chat(String question);
+
+    @SystemMessage(fromResource = "system-promt.txt")
+    Suggest chatSuggest(String question);
+
+    record Suggest(String name, List<String> contents) {};
 
 }

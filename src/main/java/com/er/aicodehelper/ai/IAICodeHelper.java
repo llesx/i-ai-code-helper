@@ -1,4 +1,4 @@
-package com.er.aicodehelper.helper;
+package com.er.aicodehelper.ai;
 
 
 import dev.langchain4j.data.message.AiMessage;
