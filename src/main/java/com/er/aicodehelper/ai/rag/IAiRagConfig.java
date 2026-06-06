@@ -23,7 +23,7 @@ import java.util.List;
  * @Since 1.0
  */
 @Configuration
-public class RagConfig {
+public class IAiRagConfig {
     @Autowired
     private EmbeddingModel embeddingModel;
     @Autowired

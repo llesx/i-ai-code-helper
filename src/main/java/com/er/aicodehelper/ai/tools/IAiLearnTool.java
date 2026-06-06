@@ -19,7 +19,7 @@ import java.util.List;
  * @Since 1.0
  */
 @Slf4j
-public class LearnTool {
+public class IAiLearnTool {
 
     @Tool(name="learnTool",value = """
             Search programming courses on www.codefather.cn by keywords. 

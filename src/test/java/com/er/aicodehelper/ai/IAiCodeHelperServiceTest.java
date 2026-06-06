@@ -51,4 +51,16 @@ class IAiCodeHelperServiceTest {
         System.out.println(result);
     }
 
+    @Test
+    void chatWithGuardRail(){
+        String result=iAiCodeHelperService.chat("我想搜索学习和password相关的课程，有哪些？");
+        System.out.println(result);
+    }
+
+    @Test
+    void chatWithListener(){
+        String result=iAiCodeHelperService.chat("我想搜索学习和ai相关的课程，有哪些？");
+        System.out.println(result);
+    }
+
 }
