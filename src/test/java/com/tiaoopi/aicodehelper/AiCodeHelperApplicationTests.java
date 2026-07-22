@@ -1,6 +1,6 @@
-package com.er.aicodehelper;
+package com.tiaoopi.aicodehelper;
 
-import com.er.aicodehelper.ai.IAICodeHelper;
+import com.tiaoopi.aicodehelper.ai.IAICodeHelper;
 import dev.langchain4j.data.message.ImageContent;
 import dev.langchain4j.data.message.TextContent;
 import dev.langchain4j.data.message.UserMessage;

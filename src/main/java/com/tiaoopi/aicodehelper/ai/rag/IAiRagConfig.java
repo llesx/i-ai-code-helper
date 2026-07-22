@@ -1,4 +1,4 @@
-package com.er.aicodehelper.ai.rag;
+package com.tiaoopi.aicodehelper.ai.rag;
 
 
 import dev.langchain4j.data.document.Document;
@@ -11,6 +11,7 @@ import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
 import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -28,11 +29,13 @@ public class IAiRagConfig {
     private EmbeddingModel embeddingModel;
     @Autowired
     private EmbeddingStore<TextSegment> embeddingStore;
+    @Value("${rag.docs.path:src/main/resources/docs/}")
+    private String documentPath;
 
     @Bean
     public ContentRetriever iContentRetriever(){
         //加载文档
-        List<Document> documents = FileSystemDocumentLoader.loadDocuments("src/main/resources/docs/");
+        List<Document> documents = FileSystemDocumentLoader.loadDocuments(documentPath);
 
         //切割文档:将文内容切割成多个段落,每个段落500个字符，段落之间允许重叠100个字符
         DocumentByParagraphSplitter documentByParagraphSplitter=new DocumentByParagraphSplitter(500,100);

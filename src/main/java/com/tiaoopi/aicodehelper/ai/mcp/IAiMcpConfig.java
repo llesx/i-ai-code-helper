@@ -1,4 +1,4 @@
-package com.er.aicodehelper.ai.mcp;
+package com.tiaoopi.aicodehelper.ai.mcp;
 
 import dev.langchain4j.mcp.McpToolProvider;
 import dev.langchain4j.mcp.client.DefaultMcpClient;

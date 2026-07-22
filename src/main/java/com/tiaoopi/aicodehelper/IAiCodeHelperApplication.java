@@ -1,4 +1,4 @@
-package com.er.aicodehelper;
+package com.tiaoopi.aicodehelper;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

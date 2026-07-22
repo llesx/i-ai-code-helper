@@ -1,4 +1,4 @@
-package com.er.aicodehelper.ai;
+package com.tiaoopi.aicodehelper.ai;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

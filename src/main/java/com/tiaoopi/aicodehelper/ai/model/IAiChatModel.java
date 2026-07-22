@@ -1,6 +1,5 @@
-package com.er.aicodehelper.ai.model;
+package com.tiaoopi.aicodehelper.ai.model;
 
-import com.er.aicodehelper.ai.listener.IAiListenerConfig;
 import dev.langchain4j.community.model.dashscope.QwenChatModel;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.listener.ChatModelListener;

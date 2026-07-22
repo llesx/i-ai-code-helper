@@ -1,6 +1,6 @@
-package com.er.aicodehelper.ai;
+package com.tiaoopi.aicodehelper.ai;
 
-import com.er.aicodehelper.ai.guardrail.IAiGuardRailConfig;
+import com.tiaoopi.aicodehelper.ai.guardrail.IAiGuardRailConfig;
 import dev.langchain4j.service.MemoryId;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;

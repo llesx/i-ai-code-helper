@@ -1,8 +1,7 @@
-package com.er.aicodehelper.ai.controller;
+package com.tiaoopi.aicodehelper.ai.controller;
 
 
-import com.er.aicodehelper.ai.IAiCodeHelperService;
-import dev.langchain4j.Internal;
+import com.tiaoopi.aicodehelper.ai.IAiCodeHelperService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.codec.ServerSentEvent;

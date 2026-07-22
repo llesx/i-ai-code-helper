@@ -1,6 +1,6 @@
-package com.er.aicodehelper.ai;
+package com.tiaoopi.aicodehelper.ai;
 
-import com.er.aicodehelper.ai.tools.IAiLearnTool;
+import com.tiaoopi.aicodehelper.ai.tools.IAiLearnTool;
 import dev.langchain4j.mcp.McpToolProvider;
 import dev.langchain4j.memory.ChatMemory;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;

@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: '/aicode',
   timeout: 30000
 })
 
@@ -27,7 +27,7 @@ export function chatWithStream(memoryId, question, { onMessage, onComplete, onEr
     memoryId: String(memoryId),
     question
   })
-  const url = `/api/iai/chatWithStream?${params.toString()}`
+  const url = `/api/aicode/iai/chatWithStream?${params.toString()}`
 
   const controller = new AbortController()
 
